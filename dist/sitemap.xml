@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- [배포 후 입력] 공개 주소가 정해지면 자동으로 채워집니다. (build_site.js 맨 위 siteUrl) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>[배포 후 입력]/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news-%EC%86%8C%EC%8B%9D.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news-%EB%B3%B4%EA%B4%80%EC%9D%B4%EC%82%AC.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news/2026-12-04-%EC%98%88%EC%8B%9C-%EA%B8%80%EC%9E%85%EB%8B%88%EB%8B%A4.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>[배포 후 입력]/news/2026-12-04-%EC%84%9C%EC%9A%B8-%EB%B3%B4%EA%B4%80%EC%9D%B4%EC%82%AC-%EB%B9%84%EC%9A%A9.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+</urlset>

@@ -1,0 +1,35 @@
+# 소식 글쓰기 화면 설정 (Sveltia CMS)
+
+backend:
+  name: github
+  # 글이 저장되는 GitHub 저장소 (아이디/저장소 이름)
+  repo: "Shabley/-"
+  branch: main
+
+# 글쓰기 화면에서 올린 사진이 저장되는 곳
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: 소식
+    label_singular: 소식 글
+    folder: content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 작성일, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - label: 분류
+        name: category
+        widget: select
+        # 아래 한 줄이 소식 코너의 채널(탭)이 됩니다. 채널을 더하거나 빼려면 이 줄만 고칩니다.
+        options: [소식, 안내, 이사준비, 보관이사, 견적·상담, 정보]
+        default: 소식
+      - { label: 요약, name: summary, widget: text, required: false, hint: "한 줄 요약 (80자 이내). 목록과 검색 결과에 보입니다." }
+      - { label: 대표이미지, name: image, widget: image, required: false, hint: "고객 집 주소·문패·얼굴이 보이는 사진은 올리지 마세요." }
+      - { label: 임시저장, name: draft, widget: boolean, default: false, hint: "켜 두면 웹페이지에 보이지 않습니다." }
+      - { label: 본문, name: body, widget: markdown }

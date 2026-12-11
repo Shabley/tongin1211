@@ -1,0 +1,4 @@
+# Netlify 가 웹페이지를 만들 때 쓰는 설정
+[build]
+  command = "node build_site.js"
+  publish = "dist"

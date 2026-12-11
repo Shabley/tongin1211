@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# 글쓰기 화면(admin)은 검색에 잡히지 않게 합니다.
+Disallow: /admin/
+
+# [배포 후 입력] 공개 주소가 정해지면 아래 줄의 맨 앞 # 을 지우고 주소를 바꿉니다.
+# Sitemap: [배포 후 입력]/sitemap.xml
