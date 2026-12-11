@@ -486,6 +486,21 @@ function build() {
     + urls.map((u) => '  <url>\n    <loc>' + esc(u.loc) + '</loc>\n' + (u.lastmod ? '    <lastmod>' + u.lastmod + '</lastmod>\n' : '') + '  </url>').join('\n')
     + '\n</urlset>\n');
 
+  /* 5-2. rss.xml: 소식 글 목록(최신 30개). 네이버 서치어드바이저 등에 제출하는 파일 */
+  const rssDate = (d) => { const t = new Date((d || today) + 'T09:00:00+09:00'); return isNaN(t) ? new Date().toUTCString() : t.toUTCString(); };
+  fs.writeFileSync(path.join(OUT, 'rss.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<rss version="2.0">\n<channel>\n'
+    + '  <title>' + esc(CONFIG.newsLabel + ' | ' + CONFIG.titleTail) + '</title>\n'
+    + '  <link>' + esc(absUrl('news.html')) + '</link>\n'
+    + '  <description>' + esc(CONFIG.newsLead) + '</description>\n'
+    + '  <language>ko</language>\n'
+    + '  <lastBuildDate>' + rssDate(posts[0] && posts[0].date) + '</lastBuildDate>\n'
+    + posts.slice(0, 30).map((p) => '  <item>\n    <title>' + esc(p.title) + '</title>\n    <link>' + esc(absUrl(p.path)) + '</link>\n    <guid>' + esc(absUrl(p.path)) + '</guid>\n'
+      + (p.summary ? '    <description>' + esc(p.summary) + '</description>\n' : '')
+      + (p.category ? '    <category>' + esc(p.category) + '</category>\n' : '')
+      + '    <pubDate>' + rssDate(p.date) + '</pubDate>\n  </item>\n').join('')
+    + '</channel>\n</rss>\n');
+
   /* 6. robots.txt: 공개 주소가 있으면 sitemap 위치를 적어 줌 */
   const robotsFile = path.join(OUT, 'robots.txt');
   let robots = fs.existsSync(robotsFile) ? fs.readFileSync(robotsFile, 'utf8') : 'User-agent: *\nAllow: /\n';
