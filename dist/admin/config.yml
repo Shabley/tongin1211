@@ -3,7 +3,7 @@
 backend:
   name: github
   # 글이 저장되는 GitHub 저장소 (아이디/저장소 이름)
-  repo: "Shabley/-"
+  repo: "Shabley/tongin1211"
   branch: main
 
 # 글쓰기 화면에서 올린 사진이 저장되는 곳
